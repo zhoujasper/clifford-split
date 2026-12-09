@@ -1,6 +1,7 @@
 """Figure for E3: Bell states needed with one Bell state per crossing gate versus by the routine.
 
-Drawn at 2.91 in wide, the width at which it appears in the report.
+Drawn at 2.91 in wide, the width at which it appears in the report; lines are means
+over the circuits of each size.
 Usage:  python experiments/make_figure.py [results_dir]
 """
 
@@ -21,6 +22,16 @@ from matplotlib.ticker import FixedFormatter, FixedLocator, NullLocator  # noqa:
 
 HERE = os.path.dirname(__file__)
 
+STYLE = {
+    "font.family": "sans-serif", "font.size": 8,
+    "axes.labelsize": 8, "axes.titlesize": 8, "axes.titlelocation": "left", "axes.linewidth": 0.6,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "legend.fontsize": 7, "legend.frameon": False, "patch.linewidth": 0.6,
+    "xtick.labelsize": 7, "ytick.labelsize": 7, "xtick.direction": "out", "ytick.direction": "out",
+    "xtick.major.size": 3, "ytick.major.size": 3, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+    "savefig.dpi": 400, "savefig.bbox": "tight", "pdf.fonttype": 42, "ps.fonttype": 42,
+}
+
 
 def main(results: str) -> None:
     with open(os.path.join(results, "e3_crossing_vs_gates.csv")) as f:
@@ -31,13 +42,7 @@ def main(results: str) -> None:
         d["naive"].append(int(r["crossing_gates"]))
         d["k"].append(int(r["k"]))
 
-    plt.rcParams.update({
-        "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8,
-        "legend.fontsize": 7, "legend.frameon": False,
-        "xtick.labelsize": 7, "ytick.labelsize": 7, "xtick.direction": "out", "ytick.direction": "out",
-        "axes.spines.top": False, "axes.spines.right": False,
-        "savefig.dpi": 400, "savefig.bbox": "tight",
-    })
+    plt.rcParams.update(STYLE)
     colors = {"clifford": "#1f5fa6", "cnot": "#c0601a"}
     names = {"clifford": "Clifford", "cnot": "CNOT"}
     fig, ax = plt.subplots(figsize=(2.45, 2.0))
@@ -46,17 +51,13 @@ def main(results: str) -> None:
         for kind, ls, lw, alpha in (("naive", "--", 1.0, 0.55), ("k", "-", 1.6, 1.0)):
             vals = [np.array(data[fam][g][kind]) for g in gates]
             mean = np.array([v.mean() for v in vals])
-            lo = np.array([np.percentile(v, 10) for v in vals])
-            hi = np.array([np.percentile(v, 90) for v in vals])
-            ax.fill_between(gates, np.maximum(lo, 0.8), hi, color=colors[fam],
-                            alpha=0.12 if kind == "k" else 0.07, lw=0)
             ax.plot(gates, mean, ls=ls, lw=lw, color=colors[fam], alpha=alpha, marker="o", ms=2.2)
             if kind == "k":
                 ax.annotate(names[fam], (gates[-1], mean[-1]), xytext=(4, 0), textcoords="offset points",
                             va="center", color=colors[fam], fontsize=8)
     handles = [Line2D([], [], color="0.35", ls="--", lw=1.0, label="one per crossing gate"),
                Line2D([], [], color="0.35", ls="-", lw=1.6, label="routine")]
-    ax.legend(handles=handles, loc="upper left", handlelength=1.8, borderaxespad=0.2)
+    ax.legend(handles=handles, loc="lower right", handlelength=1.8, borderaxespad=0.2)
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(8, 1250)
@@ -69,8 +70,8 @@ def main(results: str) -> None:
     ax.yaxis.set_minor_locator(NullLocator())
     ax.set_xlabel("Gates in the circuit")
     ax.set_ylabel("Bell states")
-    ax.set_title("The routine's Bell states stay bounded", loc="left")
     fig.savefig(os.path.join(results, "crossing_vs_gates.png"))
+    plt.close(fig)
 
 
 if __name__ == "__main__":

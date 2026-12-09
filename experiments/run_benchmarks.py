@@ -23,7 +23,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from clifford_split import (  # noqa: E402
+from clifford_split import (
     build_protocol,
     crossing_gates,
     implements,

@@ -51,11 +51,12 @@ A circuit is a list of gates `("H", q)`, `("S", q)`, `("SDG", q)`, `("Z", q)`,
 ```bash
 python -m pytest -q                              # unit tests
 python experiments/run_benchmarks.py --out results
-python experiments/summarize.py results          # summary tables
+python experiments/summarize.py results          # summary tables, also in results/summary.txt
 python experiments/make_figure.py results        # crossing wires versus circuit size
 ```
 
-The benchmarks check, for random Clifford and CNOT circuits with 4 to 20 qubits:
+The benchmarks check, for random circuits with 4 to 20 qubits whose gates are drawn
+uniformly from {H, S, CNOT} (Clifford) or are all CNOTs (CNOT):
 
 * **correctness**: the output of Steps 1–4 equals the input circuit (as a stabilizer
   tableau), every added CNOT is local, and the full protocol of Step 5, simulated

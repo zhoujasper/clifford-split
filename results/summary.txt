@@ -1,21 +1,23 @@
 E1: correctness
   clifford 600/600 instances pass every check
   cnot     600/600 instances pass every check
-E2: k versus the lower bound rank S^BA
+E2: k versus the lower bound rank S^BA, the crossing gates of C, and 2 min(a, b)
   cnot     k = LB in 600/600; mean gap 0.00, max gap 0
-  clifford k = LB in 155/600; mean gap 3.45, max gap 19
+  cnot     k > crossing gates in 0/600; k > 2 min(a, b) in 0/600
+  clifford k = LB in 168/600; mean gap 3.42, max gap 21
+  clifford k > crossing gates in 43/600; k > 2 min(a, b) in 360/600
 E3: crossing gates in C versus k (n = 12, Alice holds 6 qubits; mean over circuits)
-  clifford gates    10: crossing gates    2.8, k   2.6, LB   2.4, k < crossing gates in 11/50
-  clifford gates    20: crossing gates    5.4, k   4.4, LB   3.7, k < crossing gates in 35/50
-  clifford gates    50: crossing gates   13.6, k  10.7, LB   6.8, k < crossing gates in 40/50
-  clifford gates   100: crossing gates   27.4, k  16.8, LB   9.5, k < crossing gates in 49/50
-  clifford gates   200: crossing gates   55.1, k  20.3, LB  11.1, k < crossing gates in 50/50
-  clifford gates   500: crossing gates  136.6, k  20.5, LB  11.1, k < crossing gates in 50/50
-  clifford gates  1000: crossing gates  273.3, k  20.6, LB  11.2, k < crossing gates in 50/50
-  cnot     gates    10: crossing gates    5.7, k   4.2, LB   4.2, k < crossing gates in 42/50
-  cnot     gates    20: crossing gates   10.8, k   6.6, LB   6.6, k < crossing gates in 49/50
-  cnot     gates    50: crossing gates   27.6, k   9.3, LB   9.3, k < crossing gates in 50/50
-  cnot     gates   100: crossing gates   54.8, k  10.3, LB  10.3, k < crossing gates in 50/50
-  cnot     gates   200: crossing gates  109.7, k  10.4, LB  10.4, k < crossing gates in 50/50
-  cnot     gates   500: crossing gates  272.3, k  10.2, LB  10.2, k < crossing gates in 50/50
-  cnot     gates  1000: crossing gates  544.0, k  10.2, LB  10.2, k < crossing gates in 50/50
+  clifford gates    10: crossing gates    1.9, k   1.8, LB   1.6, k < crossing gates in 6/50
+  clifford gates    20: crossing gates    3.4, k   3.1, LB   2.7, k < crossing gates in 18/50
+  clifford gates    50: crossing gates   10.2, k   9.6, LB   6.3, k < crossing gates in 26/50
+  clifford gates   100: crossing gates   18.4, k  16.6, LB   8.9, k < crossing gates in 32/50
+  clifford gates   200: crossing gates   36.4, k  20.5, LB  10.7, k < crossing gates in 50/50
+  clifford gates   500: crossing gates   90.2, k  20.8, LB  11.1, k < crossing gates in 50/50
+  clifford gates  1000: crossing gates  184.9, k  20.8, LB  11.2, k < crossing gates in 50/50
+  cnot     gates    10: crossing gates    5.5, k   4.1, LB   4.1, k < crossing gates in 43/50
+  cnot     gates    20: crossing gates   10.6, k   6.3, LB   6.3, k < crossing gates in 49/50
+  cnot     gates    50: crossing gates   27.4, k   9.5, LB   9.5, k < crossing gates in 50/50
+  cnot     gates   100: crossing gates   54.4, k  10.2, LB  10.2, k < crossing gates in 50/50
+  cnot     gates   200: crossing gates  109.2, k  10.2, LB  10.2, k < crossing gates in 50/50
+  cnot     gates   500: crossing gates  272.7, k  10.4, LB  10.4, k < crossing gates in 50/50
+  cnot     gates  1000: crossing gates  541.0, k  10.4, LB  10.4, k < crossing gates in 50/50
