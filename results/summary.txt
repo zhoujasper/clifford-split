@@ -1,0 +1,21 @@
+E1: correctness
+  clifford 600/600 instances pass every check
+  cnot     600/600 instances pass every check
+E2: k versus the lower bound rank S^BA
+  cnot     k = LB in 600/600; mean gap 0.00, max gap 0
+  clifford k = LB in 155/600; mean gap 3.45, max gap 19
+E3: crossing gates in C versus k (n = 12, Alice holds 6 qubits; mean over circuits)
+  clifford gates    10: crossing gates    2.8, k   2.6, LB   2.4, k < crossing gates in 11/50
+  clifford gates    20: crossing gates    5.4, k   4.4, LB   3.7, k < crossing gates in 35/50
+  clifford gates    50: crossing gates   13.6, k  10.7, LB   6.8, k < crossing gates in 40/50
+  clifford gates   100: crossing gates   27.4, k  16.8, LB   9.5, k < crossing gates in 49/50
+  clifford gates   200: crossing gates   55.1, k  20.3, LB  11.1, k < crossing gates in 50/50
+  clifford gates   500: crossing gates  136.6, k  20.5, LB  11.1, k < crossing gates in 50/50
+  clifford gates  1000: crossing gates  273.3, k  20.6, LB  11.2, k < crossing gates in 50/50
+  cnot     gates    10: crossing gates    5.7, k   4.2, LB   4.2, k < crossing gates in 42/50
+  cnot     gates    20: crossing gates   10.8, k   6.6, LB   6.6, k < crossing gates in 49/50
+  cnot     gates    50: crossing gates   27.6, k   9.3, LB   9.3, k < crossing gates in 50/50
+  cnot     gates   100: crossing gates   54.8, k  10.3, LB  10.3, k < crossing gates in 50/50
+  cnot     gates   200: crossing gates  109.7, k  10.4, LB  10.4, k < crossing gates in 50/50
+  cnot     gates   500: crossing gates  272.3, k  10.2, LB  10.2, k < crossing gates in 50/50
+  cnot     gates  1000: crossing gates  544.0, k  10.2, LB  10.2, k < crossing gates in 50/50
